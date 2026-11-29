@@ -6,7 +6,7 @@
 /* ---------- small helpers the pages use ---------- */
 .grid { display: grid; }
 .pad { padding: 18px; }
-.mt-sm { margin-top: 8px; } .mb-sm { margin-bottom: 8px; } .block { display: block; }
+.mt-sm { margin-top: 8px; } .mb-sm { margin-bottom: 8px; } .block:not(.btn) { display: block; }
 .ok { color: var(--green-ink); } .bad { color: var(--red-ink); }
 .two-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 16px; }
 .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
