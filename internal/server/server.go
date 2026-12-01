@@ -301,6 +301,7 @@ func (s *Server) Router() http.Handler {
 			r.Post("/import", s.handleImportJSON)
 			r.Post("/import/youtube.csv", s.handleImportYouTubeCSV)
 			r.Get("/pocket/portable", portable.Handler())
+			r.Get("/pocket/records", s.handleRecords)
 			r.Get("/pocket/search", core.SearchHandler(s.pocketSearch))
 			r.Get("/pocket/day/{date}", core.DayHandler(s.pocketDay))
 			r.Get("/pocket/widget", core.WidgetHandler(s.pocketWidget))
@@ -426,7 +427,7 @@ func (s *Server) registerWithCore(ctx context.Context) error {
 		Icon:        "/favicon.svg", Version: Version, Category: "Media",
 		URL: s.cfg.CoreAppURL, PublicURL: s.cfg.BaseURL, HealthPath: "/healthz", EnvPrefix: "PODCASTS",
 		Publishes: []string{"podcasts.subscribed", "podcasts.unsubscribed", "podcasts.episode_added", "podcasts.played", "podcasts.finished", "podcasts.downloaded"},
-		Offers:    linkOffers,
+		Offers:    append(append([]core.Offer{}, linkOffers...), records.Offer()),
 		Uses:      []core.Use{notesUse},
 		Portable:  portable, Capabilities: capabilities,
 	}

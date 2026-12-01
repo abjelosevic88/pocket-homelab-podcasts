@@ -45,7 +45,7 @@ func moveCore(t *testing.T) (*httptest.Server, func() core.Manifest) {
 				return
 			}
 			email := parts[0] + "@example.com"
-			scope := map[string]string{"export": "move:export", "import": "move:import", "other": "podcasts:read"}[parts[1]]
+			scope := map[string]string{"export": "move:export", "import": "move:import", "other": "podcasts:read", "records": "pocket:records"}[parts[1]]
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"active": true, "kind": "delegated", "scope": scope, "audience": "podcasts",
 				"user": map[string]any{"id": 9, "sub": email, "email": email, "name": parts[0], "role": "member"},
